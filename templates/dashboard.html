@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-bg">
+
+<div class="container">
+    <h1>Healthcare Analytics Dashboard</h1>
+
+    <p><strong>Total Patients Screened:</strong> {{ stats.total_patients }}</p>
+    <p style="color:red;"><strong>High Risk:</strong> {{ stats.high_risk }}</p>
+    <p style="color:orange;"><strong>Moderate Risk:</strong> {{ stats.moderate_risk }}</p>
+    <p style="color:green;"><strong>Low Risk:</strong> {{ stats.low_risk }}</p>
+
+    <canvas id="riskChart" width="300" height="300"></canvas>
+
+    <a href="/">Back to Home</a>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('riskChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['High Risk', 'Moderate Risk', 'Low Risk'],
+        datasets: [{
+            data: [
+                {{ stats.high_risk }},
+                {{ stats.moderate_risk }},
+                {{ stats.low_risk }}
+            ],
+            backgroundColor: ['red', 'orange', 'green']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+</body>
+</html>

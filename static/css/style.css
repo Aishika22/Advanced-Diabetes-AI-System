@@ -1,0 +1,160 @@
+/* ---------------- BASIC ---------------- */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------------- BACKGROUNDS ---------------- */
+.home-bg {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("../images/bg_home.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.result-bg {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("../images/bg_result.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* ---------------- GLASS CARD ---------------- */
+.container {
+    width: 430px;
+    margin: 70px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+.container img {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #0a4d68;
+}
+
+/* ---------------- FORM ELEMENTS ---------------- */
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0a4d68;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #088395;
+}
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+    font-size: 12px;
+    color: gray;
+    margin-top: 15px;
+}
+
+/* ---------------- FADE ANIMATION ---------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------- RISK GAUGE (PHASE 6) ---------------- */
+.gauge-container {
+    margin: 20px auto;
+    width: 180px;
+    height: 180px;
+    position: relative;
+}
+
+.gauge {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(
+        green 0deg,
+        green var(--angle),
+        #e0e0e0 var(--angle),
+        #e0e0e0 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gauge::before {
+    content: "";
+    width: 130px;
+    height: 130px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.gauge-value {
+    position: absolute;
+    font-size: 26px;
+    font-weight: bold;
+    color: #0a4d68;
+}
+
+/* ---------------- LOADING OVERLAY (PHASE 8) ---------------- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-box {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.loading-box img {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+.loading-box p {
+    font-size: 16px;
+    color: #0a4d68;
+    font-weight: bold;
+}

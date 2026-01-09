@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="result-bg">
+
+<div class="container">
+    <img src="{{ url_for('static', filename='images/doctor.png') }}">
+
+    <!-- RISK METER -->
+    <div class="gauge-container">
+        <div class="gauge"
+             style="--angle: {{ risk * 3.6 }}deg;
+                    background: conic-gradient(
+                        {{ gauge_color }} 0deg,
+                        {{ gauge_color }} {{ risk * 3.6 }}deg,
+                        #e0e0e0 {{ risk * 3.6 }}deg,
+                        #e0e0e0 360deg
+                    );">
+            <div class="gauge-value">{{ risk }}%</div>
+        </div>
+    </div>
+
+    <!-- RISK TEXT -->
+    <h2 style="color: {{ color }};">{{ result }}</h2>
+
+    <!-- AI EXPLANATION -->
+    <h3>AI Identified Risk Factors:</h3>
+    <ul style="text-align:left;">
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Check Another Patient</a>
+
+    <div class="footer">
+        This is an AI-based screening tool. Please consult a doctor.
+    </div>
+</div>
+
+</body>
+</html>

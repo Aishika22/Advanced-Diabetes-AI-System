@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Diabetic Risk Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-bg">
+
+<div class="container">
+    <img src="{{ url_for('static', filename='images/diabetes.png') }}">
+    <h1>AI Diabetic Risk Screening</h1>
+
+    <!-- PATIENT FORM -->
+    <form action="/predict" method="post" onsubmit="showLoader()">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="gender">
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+        </select>
+
+        <input type="number" step="any" name="glucose" placeholder="Blood Glucose (mg/dL)" required>
+        <input type="number" step="any" name="hba1c" placeholder="HbA1c (%)" required>
+        <input type="number" step="any" name="bp" placeholder="Blood Pressure (mmHg)" required>
+        <input type="number" step="any" name="bmi" placeholder="BMI" required>
+        <input type="number" step="any" name="cholesterol" placeholder="Cholesterol (mg/dL)" required>
+        <input type="number" name="duration" placeholder="Diabetes Duration (Years)" required>
+
+        <button type="submit">Analyze Risk</button>
+    </form>
+
+    <!-- DASHBOARD LINK -->
+    <a href="/dashboard" style="margin-top:10px; display:block;">
+        View Analytics Dashboard
+    </a>
+
+    <div class="footer">
+        AI-based early screening tool | Not a medical diagnosis
+    </div>
+</div>
+
+<!-- LOADING OVERLAY (PHASE 8) -->
+<div class="loading-overlay" id="loading">
+    <div class="loading-box">
+        <img src="{{ url_for('static', filename='animations/loader.gif') }}">
+        <p>Analyzing patient data using AI...</p>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function showLoader() {
+    document.getElementById("loading").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
+
